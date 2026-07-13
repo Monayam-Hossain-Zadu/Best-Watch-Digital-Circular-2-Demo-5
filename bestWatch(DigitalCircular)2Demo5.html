@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Circular Digital Clock</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #111;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .watch {
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: #000;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    /* The glowing halo ring */
+    .halo {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      z-index: 1;
+      border: 5px solid;
+      animation: rainbow-glow 30s linear infinite;
+    }
+
+    @keyframes rainbow-glow {
+      0% { border-color: #ff0000; }
+      10% { border-color: #ff8800; }
+      20% { border-color: #ffff00; }
+      30% { border-color: #88ff00; }
+      40% { border-color: #00ff00; }
+      50% { border-color: #00ff88; }
+      60% { border-color: #00ffff; }
+      70% { border-color: #0088ff; }
+      80% { border-color: #0000ff; }
+      90% { border-color: #8800ff; }
+      100% { border-color: #ff00ff; }
+    }
+
+    /* Centered time display */
+    .time-display {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 2;
+      text-shadow: 0 0 10px #00ffea;
+    }
+
+    .hour {
+      font-size: 80px;
+      font-weight: bold;
+    }
+
+    .min-sec {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      font-size: 22px;
+      line-height: 1.2;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+  <div class="watch">
+    <div class="halo"></div>
+    
+    <div class="time-display">
+      <div class="hour" id="hour">10</div>
+      <div class="min-sec">
+        <div id="minute">53</div>
+        <div id="second">50</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const hourEl = document.getElementById("hour");
+    const minuteEl = document.getElementById("minute");
+    const secondEl = document.getElementById("second");
+
+    function updateClock() {
+      const now = new Date();
+      const h = now.getHours();
+      const m = now.getMinutes();
+      const s = now.getSeconds();
+
+      // Update text
+      hourEl.innerText = h.toString().padStart(2, "0");
+      minuteEl.innerText = m.toString().padStart(2, "0");
+      secondEl.innerText = s.toString().padStart(2, "0");
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
